@@ -9,10 +9,14 @@ from app.api.auth import router as auth_router
 from app.core.dependencies import get_current_user
 from app.models.user import User
 from fastapi import Depends
+from app.models.restaurant import Restaurant
+from app.api.restaurant import router as restaurant_router
+
 
 app = FastAPI()
 
 Base.metadata.create_all(bind=engine)
+app.include_router(restaurant_router)
 
 app.include_router(auth_router)
 
@@ -30,3 +34,4 @@ def get_me(
         "email": current_user.email,
         "role": current_user.role
     }
+
